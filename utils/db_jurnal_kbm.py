@@ -1,4 +1,3 @@
-import mysql.connector
 from datetime import date
 
 tanggal_sekarang = date.today()

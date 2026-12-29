@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request, render_template
 from flask_cors import CORS
 from utils import *
 
-app = Flask(__name__,)
+app = Flask(__name__)
 CORS(app) 
 
 @app.route('/')
@@ -115,7 +115,6 @@ def api_absensi():
         try:
             data = request.json
             new_id = insert_data_absensi(data['id_jurnal'],data['id_siswa'],data['id_ja'],data['keterangan'])
-            print("hai")
             return jsonify({"message": "Data berhasil ditambahkan","id_absensi": new_id}), 201
         except Exception as e:
             return jsonify({"error": str(e)}), 500
